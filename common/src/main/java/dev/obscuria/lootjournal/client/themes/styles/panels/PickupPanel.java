@@ -2,7 +2,7 @@ package dev.obscuria.lootjournal.client.themes.styles.panels;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.fragmentum.v2.api.common.registry.BootstrapContext;
+import dev.obscuria.lootjournal.client.registry.BootstrapContext;
 import dev.obscuria.lootjournal.LootJournalCodecs;
 import dev.obscuria.lootjournal.client.registry.LootJournalRegistries;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderer;

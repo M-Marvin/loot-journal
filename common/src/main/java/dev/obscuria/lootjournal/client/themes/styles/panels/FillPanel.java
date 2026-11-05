@@ -2,7 +2,7 @@ package dev.obscuria.lootjournal.client.themes.styles.panels;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.v2.api.common.Color;
+import dev.obscuria.lootjournal.util.Color;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderer;
 import dev.obscuria.lootjournal.client.themes.styles.vars.Var;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

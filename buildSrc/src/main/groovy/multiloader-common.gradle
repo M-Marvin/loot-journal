@@ -1,6 +1,5 @@
 plugins {
     id 'java-library'
-    id 'maven-publish'
 }
 
 base {
@@ -10,7 +9,6 @@ base {
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(java_version)
     withSourcesJar()
-    withJavadocJar()
 }
 
 repositories {
@@ -23,18 +21,6 @@ repositories {
             }
         }
         filter { includeGroupAndSubgroups('org.spongepowered') }
-    }
-    maven {
-        name = "ObscuriaLocal"
-        url = uri("/Users/obscuria/Modding/maven")
-    }
-    maven {
-        name = "Obscuria"
-        url = "https://raw.githubusercontent.com/ObscuriaLithium/modding/main/maven/"
-    }
-    maven {
-        name = "CurseMaven"
-        url = "https://cursemaven.com"
     }
     maven {
         // Yet Another Config Lib
@@ -50,13 +36,6 @@ repositories {
         // Mod Menu
         name = "TerraformersMC"
         url = 'https://maven.terraformersmc.com/releases/'
-    }
-    maven {
-        // LuaJ
-        url 'https://jitpack.io'
-        content {
-            includeGroup "com.github.FiguraMC.luaj"
-        }
     }
 }
 
@@ -102,13 +81,9 @@ processResources {
             'mod_id'                       : mod_id,
             'license'                      : license,
             'description'                  : project.description,
-            'neoforge_version'             : neoforge_version,
-            'neoforge_loader_version_range': neoforge_loader_version_range,
             'credits'                      : credits,
             'java_version'                 : java_version,
-            'fragmentum_version'           : fragmentum_version,
             'curseforge_fabric'            : curseforge_fabric,
-            'curseforge_neoforge'          : curseforge_neoforge,
             'modrinth'                     : modrinth,
             'sources'                      : sources,
             'issues'                       : issues,
@@ -129,23 +104,4 @@ processResources {
     }
 
     inputs.properties(expandProps)
-}
-
-publishing {
-    publications {
-        register("api", MavenPublication) {
-            groupId = "dev.obscuria"
-            artifactId = "fragmentum-${project.name}"
-            version = "${minecraft_version}-${version}"
-            artifact(tasks.jar) {
-                classifier = null
-            }
-        }
-    }
-    repositories {
-        maven {
-            name = 'ObscuriaMaven'
-            url = uri('/Users/obscuria/Modding/maven')
-        }
-    }
 }

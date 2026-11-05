@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.isxander.yacl3.api.Binding;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
-import dev.obscuria.fragmentum.v2.api.common.Color;
+import dev.obscuria.lootjournal.util.Color;
 import dev.obscuria.lootjournal.client.themes.BakedTheme;
 
 public record ColorVariable(

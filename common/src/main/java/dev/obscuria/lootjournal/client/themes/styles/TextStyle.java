@@ -2,7 +2,7 @@ package dev.obscuria.lootjournal.client.themes.styles;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.v2.api.common.Color;
+import dev.obscuria.lootjournal.util.Color;
 import dev.obscuria.lootjournal.client.themes.styles.vars.Var;
 import net.minecraft.resources.Identifier;
 

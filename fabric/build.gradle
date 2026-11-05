@@ -1,22 +1,32 @@
 plugins {
-    id 'multiloader-loader'
+    id 'multiloader-common'
     id 'net.fabricmc.fabric-loom'
-    id 'dev.obscuria.hekate'
+}
+
+// Shared sources from common/ are compiled straight into the Fabric jar.
+sourceSets {
+    main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    compileOnly "io.github.llamalad7:mixinextras-common:0.5.0"
+
+    // Config storage (TOML) + config screen
+    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${config_version}"
+    implementation "dev.isxander:yet-another-config-lib:${yacl_version}+${minecraft_version}-fabric"
+
+    // Integrations
+    implementation "com.terraformersmc:modmenu:${fabric_modmenu_version}"
 }
 
-apply from: 'dependencies.gradle'
-
 loom {
-    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
-    if (aw.exists()) {
-        accessWidenerPath.set(aw)
-    }
     runs {
         client {
             client()
@@ -24,39 +34,5 @@ loom {
             ideConfigGenerated(true)
             runDir('runs/client')
         }
-        server {
-            server()
-            setConfigName('Fabric Server')
-            ideConfigGenerated(true)
-            runDir('runs/server')
-        }
     }
-}
-
-def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
-    configurations.named("$variant") {
-        attributes {
-            attribute(loaderAttribute, 'fabric')
-        }
-    }
-}
-
-sourceSets.configureEach {
-    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
-        configurations.named("$variant") {
-            attributes {
-                attribute(loaderAttribute, 'fabric')
-            }
-        }
-    }
-}
-
-modrinth {
-    autoAddDependsOn = false
-}
-
-hekate {
-    metadata = uri(metadata_lookup)
-    minecraftVersions = ['26.1', '26.1.1', '26.1.2']
 }

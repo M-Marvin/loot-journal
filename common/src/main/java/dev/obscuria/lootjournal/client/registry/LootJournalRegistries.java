@@ -1,9 +1,8 @@
 package dev.obscuria.lootjournal.client.registry;
 
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.fragmentum.v2.api.common.registry.BootstrapContext;
-import dev.obscuria.fragmentum.v2.api.common.registry.FragmentumRegistry;
-import dev.obscuria.fragmentum.v2.api.common.registry.Registrar;
+import com.mojang.serialization.Lifecycle;
+import net.minecraft.core.MappedRegistry;
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.themes.Theme;
 import dev.obscuria.lootjournal.client.themes.match.PickupMatch;
@@ -18,14 +17,12 @@ import net.minecraft.resources.ResourceKey;
 
 public final class LootJournalRegistries {
 
-    static final Registrar REGISTRAR = FragmentumRegistry.registrar(LootJournal.MOD_ID);
-
-    public static final Registry<MapCodec<? extends Variable<?>>> THEME_VARIABLE_TYPE = REGISTRAR.createRegistry(Key.THEME_VARIABLE_TYPE);
-    public static final Registry<MapCodec<? extends PickupPanel>> PICKUP_PANEL_TYPE = REGISTRAR.createRegistry(Key.PICKUP_PANEL_TYPE);
-    public static final Registry<MapCodec<? extends PickupBanner>> PICKUP_BANNER_TYPE = REGISTRAR.createRegistry(Key.PICKUP_BANNER_TYPE);
-    public static final Registry<MapCodec<? extends PickupIcon>> PICKUP_ICON_TYPE = REGISTRAR.createRegistry(Key.PICKUP_ICON_TYPE);
-    public static final Registry<MapCodec<? extends PickupMatch>> PICKUP_MATCH_TYPE = REGISTRAR.createRegistry(Key.PICKUP_MATCH_TYPE);
-    public static final Registry<MapCodec<? extends IconEffect>> ICON_EFFECT_TYPE = REGISTRAR.createRegistry(Key.ICON_EFFECT_TYPE);
+    public static final Registry<MapCodec<? extends Variable<?>>> THEME_VARIABLE_TYPE = createRegistry(Key.THEME_VARIABLE_TYPE);
+    public static final Registry<MapCodec<? extends PickupPanel>> PICKUP_PANEL_TYPE = createRegistry(Key.PICKUP_PANEL_TYPE);
+    public static final Registry<MapCodec<? extends PickupBanner>> PICKUP_BANNER_TYPE = createRegistry(Key.PICKUP_BANNER_TYPE);
+    public static final Registry<MapCodec<? extends PickupIcon>> PICKUP_ICON_TYPE = createRegistry(Key.PICKUP_ICON_TYPE);
+    public static final Registry<MapCodec<? extends PickupMatch>> PICKUP_MATCH_TYPE = createRegistry(Key.PICKUP_MATCH_TYPE);
+    public static final Registry<MapCodec<? extends IconEffect>> ICON_EFFECT_TYPE = createRegistry(Key.ICON_EFFECT_TYPE);
 
     public static final class Resource {
 
@@ -48,11 +45,19 @@ public final class LootJournalRegistries {
     }
 
     public static void init() {
-        Variable.bootstrap(BootstrapContext.create(REGISTRAR, Key.THEME_VARIABLE_TYPE, LootJournal::identifier));
-        PickupPanel.bootstrap(BootstrapContext.create(REGISTRAR, Key.PICKUP_PANEL_TYPE, LootJournal::identifier));
-        PickupBanner.bootstrap(BootstrapContext.create(REGISTRAR, Key.PICKUP_BANNER_TYPE, LootJournal::identifier));
-        PickupIcon.bootstrap(BootstrapContext.create(REGISTRAR, Key.PICKUP_ICON_TYPE, LootJournal::identifier));
-        PickupMatch.bootstrap(BootstrapContext.create(REGISTRAR, Key.PICKUP_MATCH_TYPE, LootJournal::identifier));
-        IconEffect.bootstrap(BootstrapContext.create(REGISTRAR, Key.ICON_EFFECT_TYPE, LootJournal::identifier));
+        Variable.bootstrap(new BootstrapContext<>(THEME_VARIABLE_TYPE, LootJournal::identifier));
+        PickupPanel.bootstrap(new BootstrapContext<>(PICKUP_PANEL_TYPE, LootJournal::identifier));
+        PickupBanner.bootstrap(new BootstrapContext<>(PICKUP_BANNER_TYPE, LootJournal::identifier));
+        PickupIcon.bootstrap(new BootstrapContext<>(PICKUP_ICON_TYPE, LootJournal::identifier));
+        PickupMatch.bootstrap(new BootstrapContext<>(PICKUP_MATCH_TYPE, LootJournal::identifier));
+        IconEffect.bootstrap(new BootstrapContext<>(ICON_EFFECT_TYPE, LootJournal::identifier));
+        for (var registry : java.util.List.of(THEME_VARIABLE_TYPE, PICKUP_PANEL_TYPE, PICKUP_BANNER_TYPE,
+                PICKUP_ICON_TYPE, PICKUP_MATCH_TYPE, ICON_EFFECT_TYPE)) {
+            registry.freeze();
+        }
+    }
+
+    private static <T> Registry<T> createRegistry(ResourceKey<Registry<T>> key) {
+        return new MappedRegistry<>(key, Lifecycle.stable());
     }
 }

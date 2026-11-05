@@ -1,7 +1,5 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        mavenCentral()
         exclusiveContent {
             forRepository {
                 maven {
@@ -11,16 +9,11 @@ pluginManagement {
             }
             filter {
                 includeGroupAndSubgroups('net.fabricmc')
+                includeGroup('fabric-loom')
             }
         }
-        maven {
-            name = 'ObscuriaLocal'
-            url = uri('/Users/obscuria/Modding/maven')
-        }
-        maven {
-            name = 'Obscuria'
-            url = 'https://raw.githubusercontent.com/ObscuriaLithium/modding/main/maven/'
-        }
+        gradlePluginPortal()
+        mavenCentral()
     }
 }
 
@@ -29,6 +22,6 @@ plugins {
 }
 
 rootProject.name = 'loot-journal'
-include('common')
+// Fabric-only port: the shared sources still live in common/ (to keep upstream merges easy),
+// but they are compiled directly by the fabric project.
 include('fabric')
-include('neoforge')
