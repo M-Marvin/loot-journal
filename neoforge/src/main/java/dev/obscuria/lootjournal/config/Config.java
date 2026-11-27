@@ -1,18 +1,17 @@
 package dev.obscuria.lootjournal.config;
 
-import dev.obscuria.lootjournal.util.Easing;
-import dev.obscuria.lootjournal.config.ConfigSpecBuilder;
-import dev.obscuria.lootjournal.config.ConfigValue;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.DefaultFilterRule;
 import dev.obscuria.lootjournal.client.renderer.GrowthDirection;
 import dev.obscuria.lootjournal.client.renderer.MergeMode;
 import dev.obscuria.lootjournal.client.renderer.ScreenAnchor;
 import dev.obscuria.lootjournal.client.renderer.StackingMode;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
+import dev.obscuria.lootjournal.util.Easing;
+import net.neoforged.fml.config.IConfigSpec;
 
 public final class Config {
 
@@ -74,6 +73,7 @@ public final class Config {
     public static final ConfigValue<List<? extends String>> MOD_ID_WHITELIST;
 
     public static final HashSet<ConfigValue<?>> VALUES;
+    public static final IConfigSpec CONFIG_SPEC;
 
     public static void init() {}
 
@@ -145,6 +145,7 @@ public final class Config {
         MOD_ID_BLACKLIST = builder.defineList("modIdBlacklist", new ArrayList<>(), () -> "mod_id");
         MOD_ID_WHITELIST = builder.defineList("modIdWhitelist", new ArrayList<>(), () -> "mod_id");
 
-        VALUES = builder.buildClient(LootJournal.MOD_ID);
+        VALUES = builder.getValuesClient();
+        CONFIG_SPEC = builder.buildClient();
     }
 }

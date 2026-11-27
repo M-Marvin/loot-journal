@@ -1,12 +1,11 @@
 package dev.obscuria.lootjournal.config;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.ModConfigSpec;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.function.Supplier;
+
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Builds the client TOML config through Forge Config API Port (same file format as before). */
 public final class ConfigSpecBuilder {
@@ -52,11 +51,14 @@ public final class ConfigSpecBuilder {
         return wrap(builder.defineList(name, defaultValue, newElement, it -> it != null));
     }
 
-    public HashSet<ConfigValue<?>> buildClient(String modId) {
-        ConfigRegistry.INSTANCE.register(modId, ModConfig.Type.CLIENT, builder.build(), fileName);
+    public HashSet<ConfigValue<?>> getValuesClient() {
         return values;
     }
-
+    
+    public ModConfigSpec buildClient() {
+    	return builder.build();
+    }
+    
     private <T> ConfigValue<T> wrap(ModConfigSpec.ConfigValue<T> handle) {
         var value = new ConfigValue<>(handle);
         values.add(value);

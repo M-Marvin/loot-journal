@@ -1,17 +1,24 @@
 package dev.obscuria.lootjournal.config;
 
-import com.google.gson.*;
-import net.fabricmc.loader.api.FabricLoader;
-import dev.obscuria.lootjournal.LootJournal;
-import dev.obscuria.lootjournal.client.themes.Theme;
-import org.jetbrains.annotations.Nullable;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+
+import dev.obscuria.lootjournal.LootJournal;
+import dev.obscuria.lootjournal.client.themes.Theme;
+import net.neoforged.fml.loading.FMLPaths;
 
 public final class ThemeOverrides {
 
@@ -92,7 +99,7 @@ public final class ThemeOverrides {
     }
 
     private Path getConfigPath(Theme theme) {
-        return FabricLoader.getInstance().getConfigDir()
+    	return FMLPaths.CONFIGDIR.get()
                 .resolve("obscuria")
                 .resolve("loot_journal-themes")
                 .resolve(theme.displayName() + ".json");

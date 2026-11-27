@@ -3,12 +3,14 @@ package dev.obscuria.lootjournal.neoforge;
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.registry.PickupResourceManager;
 import dev.obscuria.lootjournal.client.renderer.PickupComponent;
+import dev.obscuria.lootjournal.config.Config;
 import dev.obscuria.lootjournal.config.ConfigBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -24,6 +26,8 @@ public final class NeoForgeLootJournal {
         container.registerExtensionPoint(
                 IConfigScreenFactory.class,
                 NeoForgeLootJournal::createConfigScreen);
+        
+        container.registerConfig(Type.CLIENT, Config.CONFIG_SPEC, LootJournal.MOD_ID);
     }
 
     private static void addClientReloadListeners(AddClientReloadListenersEvent event) {

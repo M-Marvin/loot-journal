@@ -1,21 +1,21 @@
 package dev.obscuria.lootjournal.config;
 
-import dev.obscuria.lootjournal.util.Easing;
-import dev.obscuria.lootjournal.util.EasingFunction;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.renderer.GrowthDirection;
 import dev.obscuria.lootjournal.client.renderer.ScreenAnchor;
 import dev.obscuria.lootjournal.client.renderer.layout.LayoutParser;
 import dev.obscuria.lootjournal.client.renderer.layout.PickupLayout;
+import dev.obscuria.lootjournal.util.Easing;
+import dev.obscuria.lootjournal.util.EasingFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 
 public final class ConfigCache {
 
