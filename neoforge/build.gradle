@@ -1,7 +1,6 @@
 plugins {
     id 'multiloader-loader'
     id 'net.neoforged.moddev'
-    id 'dev.obscuria.hekate'
 }
 
 apply from: 'dependencies.gradle'
@@ -58,13 +57,4 @@ sourceSets.configureEach {
             }
         }
     }
-}
-
-modrinth {
-    autoAddDependsOn = false
-}
-
-hekate {
-    metadata = uri(metadata_lookup)
-    minecraftVersions = ['26.1', '26.1.1', '26.1.2']
 }

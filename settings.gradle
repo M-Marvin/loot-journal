@@ -2,25 +2,6 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
-        exclusiveContent {
-            forRepository {
-                maven {
-                    name = 'Fabric'
-                    url = uri('https://maven.fabricmc.net')
-                }
-            }
-            filter {
-                includeGroupAndSubgroups('net.fabricmc')
-            }
-        }
-        maven {
-            name = 'ObscuriaLocal'
-            url = uri('/Users/obscuria/Modding/maven')
-        }
-        maven {
-            name = 'Obscuria'
-            url = 'https://raw.githubusercontent.com/ObscuriaLithium/modding/main/maven/'
-        }
     }
 }
 
@@ -30,5 +11,4 @@ plugins {
 
 rootProject.name = 'loot-journal'
 include('common')
-include('fabric')
 include('neoforge')

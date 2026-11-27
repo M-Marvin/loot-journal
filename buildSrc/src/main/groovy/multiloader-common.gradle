@@ -95,8 +95,6 @@ processResources {
             'group'                        : project.group,
             'minecraft_version'            : minecraft_version,
             'minecraft_version_range'      : minecraft_version_range,
-            'fabric_version'               : fabric_version,
-            'fabric_loader_version'        : fabric_loader_version,
             'mod_name'                     : mod_name,
             'mod_author'                   : mod_author,
             'mod_id'                       : mod_id,
@@ -106,8 +104,6 @@ processResources {
             'neoforge_loader_version_range': neoforge_loader_version_range,
             'credits'                      : credits,
             'java_version'                 : java_version,
-            'fragmentum_version'           : fragmentum_version,
-            'curseforge_fabric'            : curseforge_fabric,
             'curseforge_neoforge'          : curseforge_neoforge,
             'modrinth'                     : modrinth,
             'sources'                      : sources,
@@ -124,28 +120,9 @@ processResources {
         expand expandProps
     }
 
-    filesMatching(['pack.mcmeta', 'fabric.mod.json', '*.mixins.json']) {
+    filesMatching(['pack.mcmeta', '*.mixins.json']) {
         expand jsonExpandProps
     }
 
     inputs.properties(expandProps)
-}
-
-publishing {
-    publications {
-        register("api", MavenPublication) {
-            groupId = "dev.obscuria"
-            artifactId = "fragmentum-${project.name}"
-            version = "${minecraft_version}-${version}"
-            artifact(tasks.jar) {
-                classifier = null
-            }
-        }
-    }
-    repositories {
-        maven {
-            name = 'ObscuriaMaven'
-            url = uri('/Users/obscuria/Modding/maven')
-        }
-    }
 }
