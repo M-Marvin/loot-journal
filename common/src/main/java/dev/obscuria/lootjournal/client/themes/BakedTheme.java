@@ -1,6 +1,6 @@
 package dev.obscuria.lootjournal.client.themes;
 
-import dev.obscuria.fragmentum.v2.api.common.Color;
+import dev.obscuria.lootjournal.util.Color;
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.events.PickupEvent;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderUtils;

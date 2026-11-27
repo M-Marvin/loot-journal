@@ -193,7 +193,7 @@ public final class PickupComponent {
             updateTargetProgress(time);
             updateProgress();
 
-            if (!Minecraft.getInstance().options.hideGui) {
+            if (!Minecraft.getInstance().gui.hud.isHidden()) {
                 extractor.pose().pushMatrix();
                 extractor.pose().translate(0f, currentY);
                 var actualPulse = ConfigCache.pulseEasing.compute((float) pulse) * Config.PULSE_STRENGTH.get().floatValue();

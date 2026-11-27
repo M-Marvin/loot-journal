@@ -2,8 +2,8 @@ package dev.obscuria.lootjournal.config;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
-import dev.obscuria.fragmentum.v2.api.common.Easing;
-import dev.obscuria.fragmentum.v2.api.config.ConfigValue;
+import dev.obscuria.lootjournal.util.Easing;
+import dev.obscuria.lootjournal.config.ConfigValue;
 import dev.obscuria.lootjournal.client.DefaultFilterRule;
 import dev.obscuria.lootjournal.client.registry.ThemeRegistry;
 import dev.obscuria.lootjournal.client.renderer.GrowthDirection;
@@ -339,7 +339,7 @@ public final class ConfigBuilder {
                     .name(translate("option." + key))
                     .text(translate("option." + key + ".button"))
                     .description(descriptionOf(translate("option." + key + ".desc")))
-                    .action((screen, option) -> Minecraft.getInstance().setScreen(screenFactory.apply(screen)))
+                    .action((screen, option) -> Minecraft.getInstance().gui.setScreen(screenFactory.apply(screen)))
                     .build();
         }
 

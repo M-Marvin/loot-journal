@@ -1,8 +1,8 @@
 package dev.obscuria.lootjournal.config;
 
-import dev.obscuria.fragmentum.v2.api.common.Easing;
-import dev.obscuria.fragmentum.v2.api.config.ConfigBuilder;
-import dev.obscuria.fragmentum.v2.api.config.ConfigValue;
+import dev.obscuria.lootjournal.util.Easing;
+import dev.obscuria.lootjournal.config.ConfigSpecBuilder;
+import dev.obscuria.lootjournal.config.ConfigValue;
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.DefaultFilterRule;
 import dev.obscuria.lootjournal.client.renderer.GrowthDirection;
@@ -78,7 +78,7 @@ public final class Config {
     public static void init() {}
 
     static {
-        final var builder = ConfigBuilder.create("obscuria/loot_journal-client.toml");
+        final var builder = ConfigSpecBuilder.create("obscuria/loot_journal-client.toml");
 
         builder.comment(
                 "===========[ Loot Journal Client Config ]===========",

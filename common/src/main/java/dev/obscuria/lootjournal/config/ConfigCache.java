@@ -1,7 +1,7 @@
 package dev.obscuria.lootjournal.config;
 
-import dev.obscuria.fragmentum.v2.api.common.Easing;
-import dev.obscuria.fragmentum.v2.api.common.EasingFunction;
+import dev.obscuria.lootjournal.util.Easing;
+import dev.obscuria.lootjournal.util.EasingFunction;
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.renderer.GrowthDirection;
 import dev.obscuria.lootjournal.client.renderer.ScreenAnchor;

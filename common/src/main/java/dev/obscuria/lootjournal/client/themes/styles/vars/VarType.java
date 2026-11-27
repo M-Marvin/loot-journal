@@ -2,7 +2,7 @@ package dev.obscuria.lootjournal.client.themes.styles.vars;
 
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
-import dev.obscuria.fragmentum.v2.api.common.Color;
+import dev.obscuria.lootjournal.util.Color;
 import dev.obscuria.lootjournal.client.themes.BakedTheme;
 
 import java.util.Locale;

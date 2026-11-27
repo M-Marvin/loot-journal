@@ -1,14 +1,14 @@
 package dev.obscuria.lootjournal.client.themes.styles.icons.effects;
 
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.v2.api.common.Color;
-import dev.obscuria.fragmentum.v2.api.common.Easing;
+import dev.obscuria.lootjournal.util.Color;
+import dev.obscuria.lootjournal.util.Easing;
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderer;
 import dev.obscuria.lootjournal.client.themes.styles.vars.Var;
@@ -32,7 +32,7 @@ public record RayGlowEffect(
     private static final RenderPipeline RAY_GLOW_PIPELINE = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
                     .withLocation(LootJournal.identifier("pipeline/ray_glow"))
-                    .withColorTargetState(new ColorTargetState(Optional.of(BlendFunction.ADDITIVE), ColorTargetState.WRITE_ALL))
+                    .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
                     .withDepthStencilState(Optional.of(new DepthStencilState(CompareOp.ALWAYS_PASS, false, 0f, 0f)))
                     .withCull(false)
                     .build());
