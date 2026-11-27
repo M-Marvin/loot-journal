@@ -4,22 +4,18 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.function.Supplier;
 
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Builds the client TOML config through Forge Config API Port (same file format as before). */
 public final class ConfigSpecBuilder {
 
-    private final String fileName;
     private final ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
     private final HashSet<ConfigValue<?>> values = new HashSet<>();
 
-    private ConfigSpecBuilder(String fileName) {
-        this.fileName = fileName;
-    }
+    private ConfigSpecBuilder() {}
 
-    public static ConfigSpecBuilder create(String fileName) {
-        return new ConfigSpecBuilder(fileName);
+    public static ConfigSpecBuilder create() {
+        return new ConfigSpecBuilder();
     }
 
     public ConfigSpecBuilder comment(String... lines) {

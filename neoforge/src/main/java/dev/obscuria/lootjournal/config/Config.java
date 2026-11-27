@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.DefaultFilterRule;
 import dev.obscuria.lootjournal.client.renderer.GrowthDirection;
 import dev.obscuria.lootjournal.client.renderer.MergeMode;
@@ -78,7 +77,7 @@ public final class Config {
     public static void init() {}
 
     static {
-        final var builder = ConfigSpecBuilder.create("obscuria/loot_journal-client.toml");
+        final var builder = ConfigSpecBuilder.create();
 
         builder.comment(
                 "===========[ Loot Journal Client Config ]===========",

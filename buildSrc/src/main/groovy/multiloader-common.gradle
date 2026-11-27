@@ -105,6 +105,7 @@ processResources {
             'credits'                      : credits,
             'java_version'                 : java_version,
             'curseforge_neoforge'          : curseforge_neoforge,
+            'yacl_version'				   : yacl_version,
             'modrinth'                     : modrinth,
             'sources'                      : sources,
             'issues'                       : issues,
