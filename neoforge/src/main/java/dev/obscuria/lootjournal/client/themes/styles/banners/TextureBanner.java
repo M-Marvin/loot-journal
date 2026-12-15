@@ -45,7 +45,8 @@ public record TextureBanner(
         }
 
         int y = -pivotY;
-        graphics.blit(RenderType::guiTextured, texture, x, y, uWidth, vHeight, u, vOffset, w, vHeight, textureWidth, textureHeight);
+        graphics.blit(RenderType::guiTextured, texture, x, y, u, vOffset, uWidth, vHeight, w, vHeight, textureWidth, textureHeight);
+        
     }
 
     static {

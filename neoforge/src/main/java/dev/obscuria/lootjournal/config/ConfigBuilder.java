@@ -352,7 +352,7 @@ public final class ConfigBuilder {
                     .name(translate("option." + key))
                     .text(translate("option." + key + ".button"))
                     .description(descriptionOf(translate("option." + key + ".desc")))
-                    .action((screen, _) -> Minecraft.getInstance().setScreen(screenFactory.apply(screen)))
+                    .action((screen, x) -> Minecraft.getInstance().setScreen(screenFactory.apply(screen)))
                     .build();
         }
 

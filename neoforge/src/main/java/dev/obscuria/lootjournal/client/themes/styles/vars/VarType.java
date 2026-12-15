@@ -156,7 +156,8 @@ public interface VarType<V> {
                 });
             }
 
-            @Override
+            @SuppressWarnings("unchecked")
+			@Override
             public E bakeConfigValue(Object value) {
                 return (E) value;
             }
