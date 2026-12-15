@@ -1,6 +1,11 @@
 package dev.obscuria.lootjournal.client.themes;
 
-import dev.obscuria.lootjournal.util.Color;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 import dev.obscuria.lootjournal.LootJournal;
 import dev.obscuria.lootjournal.client.events.PickupEvent;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderUtils;
@@ -8,12 +13,7 @@ import dev.obscuria.lootjournal.client.themes.styles.PickupStyle;
 import dev.obscuria.lootjournal.client.themes.variables.Variable;
 import dev.obscuria.lootjournal.config.Config;
 import dev.obscuria.lootjournal.config.ThemeOverrides;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
+import dev.obscuria.lootjournal.util.Color;
 
 public class BakedTheme {
 

@@ -13,7 +13,7 @@ import dev.obscuria.lootjournal.util.Easing;
 import dev.obscuria.lootjournal.util.EasingFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -55,22 +55,22 @@ public final class ConfigCache {
 
         try {
             Config.ITEM_ID_BLACKLIST.get().stream()
-                    .map(Identifier::tryParse)
+                    .map(ResourceLocation::tryParse)
                     .filter(Objects::nonNull)
                     .map(BuiltInRegistries.ITEM::getValue)
                     .forEach(itemBlacklist::add);
             Config.ITEM_ID_WHITELIST.get().stream()
-                    .map(Identifier::tryParse)
+                    .map(ResourceLocation::tryParse)
                     .filter(Objects::nonNull)
                     .map(BuiltInRegistries.ITEM::getValue)
                     .forEach(itemWhitelist::add);
             Config.ITEM_TAG_BLACKLIST.get().stream()
-                    .map(Identifier::tryParse)
+                    .map(ResourceLocation::tryParse)
                     .filter(Objects::nonNull)
                     .map(it -> TagKey.create(Registries.ITEM, it))
                     .forEach(tagBlacklist::add);
             Config.ITEM_TAG_WHITELIST.get().stream()
-                    .map(Identifier::tryParse)
+                    .map(ResourceLocation::tryParse)
                     .filter(Objects::nonNull)
                     .map(it -> TagKey.create(Registries.ITEM, it))
                     .forEach(tagWhitelist::add);

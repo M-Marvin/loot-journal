@@ -1,11 +1,12 @@
 package dev.obscuria.lootjournal.client.themes.styles.vars;
 
+import java.util.Locale;
+
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
-import dev.obscuria.lootjournal.util.Color;
-import dev.obscuria.lootjournal.client.themes.BakedTheme;
 
-import java.util.Locale;
+import dev.obscuria.lootjournal.client.themes.BakedTheme;
+import dev.obscuria.lootjournal.util.Color;
 
 public interface VarType<V> {
 
@@ -114,7 +115,7 @@ public interface VarType<V> {
     };
 
     VarType<Color> COLOR = new VarType<>() {
-
+    	
         @Override
         public <T> DataResult<Color> read(DynamicOps<T> ops, T input) {
             return Color.codec().parse(ops, input);
@@ -155,8 +156,7 @@ public interface VarType<V> {
                 });
             }
 
-            @SuppressWarnings("unchecked")
-			@Override
+            @Override
             public E bakeConfigValue(Object value) {
                 return (E) value;
             }

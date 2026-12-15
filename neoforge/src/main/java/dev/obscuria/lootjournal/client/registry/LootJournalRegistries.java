@@ -40,17 +40,17 @@ public final class LootJournalRegistries {
         public static final ResourceKey<Registry<MapCodec<? extends IconEffect>>> ICON_EFFECT_TYPE = create("icon_effect_type");
 
         private static <T> ResourceKey<Registry<T>> create(String name) {
-            return ResourceKey.createRegistryKey(LootJournal.identifier(name));
+            return ResourceKey.createRegistryKey(LootJournal.id(name));
         }
     }
 
     public static void init() {
-        Variable.bootstrap(new BootstrapContext<>(THEME_VARIABLE_TYPE, LootJournal::identifier));
-        PickupPanel.bootstrap(new BootstrapContext<>(PICKUP_PANEL_TYPE, LootJournal::identifier));
-        PickupBanner.bootstrap(new BootstrapContext<>(PICKUP_BANNER_TYPE, LootJournal::identifier));
-        PickupIcon.bootstrap(new BootstrapContext<>(PICKUP_ICON_TYPE, LootJournal::identifier));
-        PickupMatch.bootstrap(new BootstrapContext<>(PICKUP_MATCH_TYPE, LootJournal::identifier));
-        IconEffect.bootstrap(new BootstrapContext<>(ICON_EFFECT_TYPE, LootJournal::identifier));
+        Variable.bootstrap(new BootstrapContext<>(THEME_VARIABLE_TYPE, LootJournal::id));
+        PickupPanel.bootstrap(new BootstrapContext<>(PICKUP_PANEL_TYPE, LootJournal::id));
+        PickupBanner.bootstrap(new BootstrapContext<>(PICKUP_BANNER_TYPE, LootJournal::id));
+        PickupIcon.bootstrap(new BootstrapContext<>(PICKUP_ICON_TYPE, LootJournal::id));
+        PickupMatch.bootstrap(new BootstrapContext<>(PICKUP_MATCH_TYPE, LootJournal::id));
+        IconEffect.bootstrap(new BootstrapContext<>(ICON_EFFECT_TYPE, LootJournal::id));
         for (var registry : java.util.List.of(THEME_VARIABLE_TYPE, PICKUP_PANEL_TYPE, PICKUP_BANNER_TYPE,
                 PICKUP_ICON_TYPE, PICKUP_MATCH_TYPE, ICON_EFFECT_TYPE)) {
             registry.freeze();

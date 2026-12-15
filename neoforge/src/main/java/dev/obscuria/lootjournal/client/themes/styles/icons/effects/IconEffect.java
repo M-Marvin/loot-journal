@@ -1,14 +1,15 @@
 package dev.obscuria.lootjournal.client.themes.styles.icons.effects;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.lootjournal.client.registry.BootstrapContext;
+
 import dev.obscuria.lootjournal.LootJournalCodecs;
+import dev.obscuria.lootjournal.client.registry.BootstrapContext;
 import dev.obscuria.lootjournal.client.registry.LootJournalRegistries;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderer;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-import java.util.function.Function;
+import net.minecraft.client.gui.GuiGraphics;
 
 public interface IconEffect {
 
@@ -18,7 +19,7 @@ public interface IconEffect {
 
     MapCodec<? extends IconEffect> codec();
 
-    void render(GuiGraphicsExtractor extractor, PickupRenderer pickup);
+    void render(GuiGraphics graphics, PickupRenderer pickup);
 
     static void bootstrap(BootstrapContext<MapCodec<? extends IconEffect>> context) {
         context.register("none", () -> NoneEffect.CODEC);

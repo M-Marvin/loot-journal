@@ -1,15 +1,16 @@
 package dev.obscuria.lootjournal.client.themes.styles.icons;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.lootjournal.client.registry.BootstrapContext;
+
 import dev.obscuria.lootjournal.LootJournalCodecs;
+import dev.obscuria.lootjournal.client.registry.BootstrapContext;
 import dev.obscuria.lootjournal.client.registry.LootJournalRegistries;
 import dev.obscuria.lootjournal.client.renderer.PickupRenderer;
 import dev.obscuria.lootjournal.client.themes.styles.vars.Var;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-import java.util.function.Function;
+import net.minecraft.client.gui.GuiGraphics;
 
 public interface PickupIcon {
 
@@ -19,7 +20,7 @@ public interface PickupIcon {
 
     MapCodec<? extends PickupIcon> codec();
 
-    void render(GuiGraphicsExtractor extractor, PickupRenderer renderer);
+    void render(GuiGraphics graphics, PickupRenderer renderer);
 
     Var<Integer> paddingLeft();
 

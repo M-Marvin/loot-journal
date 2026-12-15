@@ -11,7 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig.Type;
-import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -30,16 +30,14 @@ public final class NeoForgeLootJournal {
         container.registerConfig(Type.CLIENT, Config.CONFIG_SPEC, LootJournal.MOD_ID);
     }
 
-    private static void addClientReloadListeners(AddClientReloadListenersEvent event) {
-        event.addListener(
-                LootJournal.identifier("pickup_resources"),
-                PickupResourceManager.SHARED);
+    private static void addClientReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(PickupResourceManager.SHARED);
     }
 
     private static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(
                 VanillaGuiLayers.SELECTED_ITEM_NAME,
-                LootJournal.identifier("pickup_component"),
+                LootJournal.id("pickup_component"),
                 PickupComponent::render);
     }
 

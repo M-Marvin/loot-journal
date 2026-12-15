@@ -1,18 +1,19 @@
 package dev.obscuria.lootjournal.client.themes.variables;
 
+import java.util.function.Function;
+
 import com.mojang.datafixers.Products;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import dev.isxander.yacl3.api.Option;
-import dev.obscuria.lootjournal.client.registry.BootstrapContext;
 import dev.obscuria.lootjournal.LootJournalCodecs;
+import dev.obscuria.lootjournal.client.registry.BootstrapContext;
 import dev.obscuria.lootjournal.client.registry.LootJournalRegistries;
 import dev.obscuria.lootjournal.client.themes.BakedTheme;
 import dev.obscuria.lootjournal.config.ConfigBuilder;
 import net.minecraft.network.chat.Component;
-
-import java.util.function.Function;
 
 public interface Variable<T> {
 

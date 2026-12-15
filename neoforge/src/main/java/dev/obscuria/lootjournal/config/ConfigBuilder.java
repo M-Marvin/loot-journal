@@ -39,7 +39,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 
 @UtilityClass
@@ -309,7 +309,7 @@ public final class ConfigBuilder {
                     .controller(o -> DropdownStringControllerBuilder.create(o)
                             .values(BuiltInRegistries.SOUND_EVENT.stream()
                                     .map(SoundEvent::location)
-                                    .map(Identifier::toString)
+                                    .map(ResourceLocation::toString)
                                     .toList()))
                     .build();
         }
@@ -326,7 +326,7 @@ public final class ConfigBuilder {
 
         static ListOption<String> itemIdList(ConfigValue<List<? extends String>> value) {
             return dropdownList(value, () -> BuiltInRegistries.ITEM.keySet().stream()
-                    .map(Identifier::toString)
+                    .map(ResourceLocation::toString)
                     .sorted()
                     .toList());
         }
@@ -334,14 +334,14 @@ public final class ConfigBuilder {
         static ListOption<String> itemTagList(ConfigValue<List<? extends String>> value) {
             return dropdownList(value, () -> BuiltInRegistries.ITEM.getTags()
                     .map(named -> named.key().location())
-                    .map(Identifier::toString)
+                    .map(ResourceLocation::toString)
                     .sorted()
                     .toList());
         }
 
         static ListOption<String> modIdList(ConfigValue<List<? extends String>> value) {
             return dropdownList(value, () -> BuiltInRegistries.ITEM.keySet().stream()
-                    .map(Identifier::getNamespace)
+                    .map(ResourceLocation::getNamespace)
                     .distinct()
                     .sorted()
                     .toList());
@@ -352,7 +352,7 @@ public final class ConfigBuilder {
                     .name(translate("option." + key))
                     .text(translate("option." + key + ".button"))
                     .description(descriptionOf(translate("option." + key + ".desc")))
-                    .action((screen, _) -> Minecraft.getInstance().gui.setScreen(screenFactory.apply(screen)))
+                    .action((screen, _) -> Minecraft.getInstance().setScreen(screenFactory.apply(screen)))
                     .build();
         }
 

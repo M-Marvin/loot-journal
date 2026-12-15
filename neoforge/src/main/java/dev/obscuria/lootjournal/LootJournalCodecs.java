@@ -1,26 +1,27 @@
 package dev.obscuria.lootjournal;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Lifecycle;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
-
-import java.util.function.Function;
 
 public final class LootJournalCodecs {
 
     public static <T> Codec<Holder.Reference<T>> holderByNameCodec(Registry<T> registry) {
-        return Identifier.CODEC
+        return ResourceLocation.CODEC
                 .xmap(
                         LootJournalCodecs::swapDefaultNamespace,
                         Function.identity())
                 .comapFlatMap(
                         id -> findReference(registry, id),
-                        ref -> ref.key().identifier());
+                        ref -> ref.key().location());
     }
 
     public static <T> Codec<T> byNameCodec(Registry<T> registry) {
@@ -35,13 +36,13 @@ public final class LootJournalCodecs {
                         value -> wrapAsHolder(registry, value));
     }
 
-    private static Identifier swapDefaultNamespace(Identifier identifier) {
+    private static ResourceLocation swapDefaultNamespace(ResourceLocation identifier) {
         return "minecraft".equals(identifier.getNamespace())
-                ? Identifier.fromNamespaceAndPath(LootJournal.MOD_ID, identifier.getPath())
+                ? ResourceLocation.fromNamespaceAndPath(LootJournal.MOD_ID, identifier.getPath())
                 : identifier;
     }
 
-    private static <T> DataResult<Holder.Reference<T>> findReference(Registry<T> registry, Identifier id) {
+    private static <T> DataResult<Holder.Reference<T>> findReference(Registry<T> registry, ResourceLocation id) {
         return registry.get(id)
                 .map(DataResult::success)
                 .orElseGet(() -> DataResult.error(() -> "Unknown registry key in " + registry.key() + ": " + id));

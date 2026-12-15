@@ -1,8 +1,8 @@
 package dev.obscuria.lootjournal.client.themes.styles.vars;
 
 import com.mojang.serialization.Codec;
-import dev.obscuria.lootjournal.util.Color;
 import dev.obscuria.lootjournal.client.registry.ThemeRegistry;
+import dev.obscuria.lootjournal.util.Color;
 
 public interface Var<T> {
 

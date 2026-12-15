@@ -1,16 +1,18 @@
 package dev.obscuria.lootjournal.client.renderer;
 
-import dev.obscuria.lootjournal.util.Color;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+
 import dev.obscuria.lootjournal.client.events.PickupEvent;
 import dev.obscuria.lootjournal.client.renderer.layout.LayoutResult;
 import dev.obscuria.lootjournal.client.renderer.layout.PickupLayout;
 import dev.obscuria.lootjournal.client.themes.BakedTheme;
 import dev.obscuria.lootjournal.client.themes.styles.PickupStyle;
 import dev.obscuria.lootjournal.config.ConfigCache;
-import net.minecraft.util.Util;
-
-import java.util.ArrayDeque;
-import java.util.Deque;
+import dev.obscuria.lootjournal.util.Color;
+import net.minecraft.Util;
 
 public final class PickupRenderer {
 
@@ -110,6 +112,7 @@ public final class PickupRenderer {
                 this.modulate.red() * modulate.red(),
                 this.modulate.green() * modulate.green(),
                 this.modulate.blue() * modulate.blue());
+        applyModulate();
     }
 
     public void popModulate() {
@@ -117,17 +120,14 @@ public final class PickupRenderer {
             throw new IllegalStateException("Color stack underflow");
         }
         modulate = colorStack.pop();
+        applyModulate();
     }
 
     public float timeInSeconds() {
         return (Util.getMillis() - container.startTime) * 0.001f;
     }
 
-    public int toARGB(float r, float g, float b, float a) {
-        int ai = (int)(a * 255f + 0.5f) & 0xFF;
-        int ri = (int)(r * 255f + 0.5f) & 0xFF;
-        int gi = (int)(g * 255f + 0.5f) & 0xFF;
-        int bi = (int)(b * 255f + 0.5f) & 0xFF;
-        return (ai << 24) | (ri << 16) | (gi << 8) | bi;
+    private void applyModulate() {
+        RenderSystem.setShaderColor(modulate.red(), modulate.green(), modulate.blue(), modulate.alpha());
     }
 }

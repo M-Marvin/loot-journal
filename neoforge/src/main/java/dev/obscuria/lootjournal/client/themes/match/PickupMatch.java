@@ -1,14 +1,15 @@
 package dev.obscuria.lootjournal.client.themes.match;
 
+import java.util.function.Function;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.lootjournal.client.registry.BootstrapContext;
+
 import dev.obscuria.lootjournal.LootJournalCodecs;
 import dev.obscuria.lootjournal.client.events.PickupEvent;
+import dev.obscuria.lootjournal.client.registry.BootstrapContext;
 import dev.obscuria.lootjournal.client.registry.CompactDispatchCodec;
 import dev.obscuria.lootjournal.client.registry.LootJournalRegistries;
-
-import java.util.function.Function;
 
 public interface PickupMatch {
 
@@ -17,7 +18,7 @@ public interface PickupMatch {
             PickupMatch::codec, Function.identity());
 
     MapCodec<? extends PickupMatch> codec();
-
+    
     boolean matches(PickupEvent pickupEvent);
 
     static void bootstrap(BootstrapContext<MapCodec<? extends PickupMatch>> context) {
